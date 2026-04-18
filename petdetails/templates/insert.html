@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Pet</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: #0f2027;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* 🔵 Animated Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: move 15s infinite alternate;
+        }
+
+        .blob1 {
+            width: 300px;
+            height: 300px;
+            background: #00c6ff;
+            top: 10%;
+            left: 10%;
+        }
+
+        .blob2 {
+            width: 350px;
+            height: 350px;
+            background: #ff6ec4;
+            top: 50%;
+            left: 60%;
+            animation-delay: 3s;
+        }
+
+        .blob3 {
+            width: 250px;
+            height: 250px;
+            background: #fddb92;
+            top: 70%;
+            left: 20%;
+            animation-delay: 6s;
+        }
+
+        @keyframes move {
+            0% { transform: translate(0,0) scale(1); }
+            100% { transform: translate(100px, -80px) scale(1.2); }
+        }
+
+        /* 🧊 Form Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            width: 750px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: scale(0.9);}
+            to {opacity: 1; transform: scale(1);}
+        }
+
+        /* 🐶 Left Image */
+        .image-side {
+            width: 50%;
+            background: url('https://placedog.net/500') center/cover no-repeat;
+        }
+
+        /* 📝 Form Side */
+        .form-side {
+            width: 50%;
+            padding: 30px;
+            color: white;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px white;
+        }
+
+        /* 🔘 Button */
+        button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            background: #00c6ff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0072ff;
+            transform: translateY(-3px);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* 🔗 Back */
+        .back {
+            display: block;
+            margin-top: 10px;
+            text-align: center;
+            color: #ddd;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            color: white;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- 🌈 Background Blobs -->
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<!-- 🧊 Main Container -->
+<div class="container">
+
+    <!-- 🐶 Image -->
+    <div class="image-side"></div>
+
+    <!-- 📝 Form -->
+    <div class="form-side">
+
+        <h2>🐾 Add Pet</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="name" placeholder="Pet Name" required>
+            <input type="text" name="breed" placeholder="Breed" required>
+            <input type="number" name="age" placeholder="Age" required>
+
+            <select name="gender">
+                <option>Male</option>
+                <option>Female</option>
+            </select>
+
+            <input type="text" name="owner_name" placeholder="Owner Name" required>
+
+            <button type="submit">✨ Add Pet</button>
+        </form>
+
+        <a href="{% url 'home' %}" class="back">⬅ Back to Home</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
